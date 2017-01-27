@@ -24,17 +24,17 @@ First you'll need to update your version of Emc3-Eirene and recompile.
 5. Recompile emc3.
 6. Celebrate.
 Next, you'll need to verify that you have a CONNECTION_LENGTH file in your run folder. If not, you can generate one by using the following code as your input_post.ctr:
-
-       `* Program control                                              ``
-       `1    63410               ! Global iteration, RANSET`
-       `* here begin *`
-       `* SUB. ITER  TRANSPORT `
-       `1     1                 ! interations, calculations included`
-       `POST_PROCESSING`
-       `20  25 0 0 !I1=20 calls connection length routine`
-       `1.0e5 0 0 0 R1= 1.0e5 sets the max Lc to 1E5 cm`
-       `END`
-       `FIN`
+  
+> > >      * Program control                                              
+> > >      1    63410               ! Global iteration, RANSET
+> > >      * here begin *
+> > >      * SUB. ITER  TRANSPORT 
+> > >      1     1                 ! interations, calculations included
+> > >      POST_PROCESSING
+> > >      -3141  1 3 0 !I1=-3141 calls part_bal, I2=2 means 2 species
+> > >      0 0 0 0
+> > >      END
+> > >      FIN
 
 # Remaining Work to be Done
 The Zone Type mode is currently non-functional.
