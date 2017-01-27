@@ -1,7 +1,7 @@
 Welcome to the RESERVOIRS wiki!
 
 # Purpose
-The RESERVOIRS module is an addition to the EMC3-EIRENE user defined post-processing routines. It is used to provide the total plasma source, and the total number of particles in the confined edge and SOL regions of a tokamak or stellerator plasma separately. 
+The RESERVOIRS module is an addition to the EMC3-EIRENE user defined post-processing routines. It is used to provide the total plasma source, and the total number of particles in the confined edge and SOL regions of a tokamak or stellerator plasma separately.
 
 The definition of "confined edge" or "SOL" is up to the user to define either through the connection length mode or the zone type mode:
 ## Connection Length
