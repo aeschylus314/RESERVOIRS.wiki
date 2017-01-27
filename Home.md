@@ -23,6 +23,7 @@ First you'll need to update your version of Emc3-Eirene and recompile.
 3. Add a reference to RESERVOIRS.f90 and RESERVOIRS.o in the emc3 make file in /emc3/COMP/ . Don't forget that you'll need 4. to add a reference to part_bal.o in "# additional elements" in "MD3 = " too.
 5. Recompile emc3.
 6. Celebrate.
+
 Next, you'll need to verify that you have a CONNECTION_LENGTH file in your run folder. If not, you can generate one by using the following code as your input_post.ctr:
   
 > > >      * Program control                                              
@@ -31,10 +32,36 @@ Next, you'll need to verify that you have a CONNECTION_LENGTH file in your run f
 > > >      * SUB. ITER  TRANSPORT 
 > > >      1     1                 ! interations, calculations included
 > > >      POST_PROCESSING
-> > >      -3141  1 3 0 !I1=-3141 calls part_bal, I2=2 means 2 species
-> > >      0 0 0 0
+> > >      20  25 0 0 !I1=20 calls connection length, I2=25 means 25 B lines per cell
+> > >      1.e5 0 0 0    ! CTRP_R(1)=1.e5 means the maximum trace length will be 1.e5 cm
 > > >      END
 > > >      FIN
+
+You should then see files appear in your run folder called "CONNECTION_LENGTH", "CONNECTION_LENGTH_BW", "CONNECTION_LENGTH_FW", "CONNECTION_LENGTH_SHORTEST". This calculation will take some time (but luckily you only need to do it once) so go grab a coffee.
+
+Back? Calculation done? Good.
+
+Next you'll need to run another post processing routine by editing your input file to:
+
+> > >      * Program control                                              
+> > >      1    63410               ! Global iteration, RANSET
+> > >      * here begin *
+> > >      * SUB. ITER  TRANSPORT 
+> > >      1     1                 ! interations, calculations included
+> > >      POST_PROCESSING
+> > >      -3142  2 0 0 !I1=-3142 calls RESERVOIRS, I2=2 indicates using the Lc definition of reservoirs
+> > >      1.e5 0 0 0    ! CTRP_R(1)=1.e5 is the connection length to be used in cm
+> > >      END
+> > >      FIN
+
+This routine will use the connection length of a computational box to sort which boxes are confined and which are in the SOL. For instance, for the input shown above, the code will take the region defined by connection lengths that are less than 1000 meters, and the source and particles in these regions will be sorted into one bin. Any cells that have a connection length longer than 1000 meters will be considered part of the confined edge. The code will then output:
+
+>     POST_PROCESSING     
+>      reservoir      source strength [A]    # particles
+>                0   33.816000000000003     
+>                1   240.05490593527324        2.5300176172566147E+019
+>                2   2726.1284790437207        6.6628755738151916E+018
+
 
 # Remaining Work to be Done
 The Zone Type mode is currently non-functional.
