@@ -62,6 +62,9 @@ This routine will use the connection length of a computational box to sort which
 >                1   240.05490593527324        2.5300176172566147E+019
 >                2   2726.1284790437207        6.6628755738151916E+018
 
+Reservoir 0 will be the source strength across the inner modeling surface.
+Reservoir 1 will be the confined region.
+Reservoir 2 will be the SOL region.
 
 # Remaining Work to be Done
 The Zone Type mode is currently non-functional.
