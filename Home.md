@@ -26,16 +26,16 @@ First you'll need to update your version of Emc3-Eirene and recompile.
 
 Next, you'll need to verify that you have a CONNECTION_LENGTH file in your run folder. If not, you can generate one by using the following code as your input_post.ctr:
   
-> > >      * Program control                                              
-> > >      1    63410               ! Global iteration, RANSET
-> > >      * here begin *
-> > >      * SUB. ITER  TRANSPORT 
-> > >      1     1                 ! interations, calculations included
-> > >      POST_PROCESSING
-> > >      20  25 0 0 !I1=20 calls connection length, I2=25 means 25 B lines per cell
-> > >      1.e5 0 0 0    ! CTRP_R(1)=1.e5 means the maximum trace length will be 1.e5 cm
-> > >      END
-> > >      FIN
+>       * Program control                                              
+>       1    63410               ! Global iteration, RANSET
+>       * here begin *
+>       * SUB. ITER  TRANSPORT 
+>       1     1                 ! interations, calculations included
+>       POST_PROCESSING
+>       20  25 0 0 !I1=20 calls connection length, I2=25 means 25 B lines per cell
+>       1.e5 0 0 0    ! CTRP_R(1)=1.e5 means the maximum trace length will be 1.e5 cm
+>       END
+>       FIN
 
 You should then see files appear in your run folder called "CONNECTION_LENGTH", "CONNECTION_LENGTH_BW", "CONNECTION_LENGTH_FW", "CONNECTION_LENGTH_SHORTEST". This calculation will take some time (but luckily you only need to do it once) so go grab a coffee.
 
