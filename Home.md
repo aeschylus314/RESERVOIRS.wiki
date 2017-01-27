@@ -17,8 +17,8 @@ First you'll need to update your version of Emc3-Eirene and recompile.
 1. Add the RESERVOIRS.f90 file to /emc3/USER/
 2. Add the following lines of code to post_user.f:
    
-     `case(3142)`
-         `call RESERVOIRS (I2, I3)`
+     `case(3142)
+         call RESERVOIRS (I2, I3)`
 
 3. Add a reference to RESERVOIRS.f90 and RESERVOIRS.o in the emc3 make file in /emc3/COMP/ . Don't forget that you'll need 4. to add a reference to part_bal.o in "# additional elements" in "MD3 = " too.
 5. Recompile emc3.
