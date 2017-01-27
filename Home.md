@@ -25,7 +25,7 @@ First you'll need to update your version of Emc3-Eirene and recompile.
 6. Celebrate.
 Next, you'll need to verify that you have a CONNECTION_LENGTH file in your run folder. If not, you can generate one by using the following code as your input_post.ctr:
 
-> * Program control                                              `
+> '* Program control'                                              `
 > 1    63410               ! Global iteration, RANSET
 > * here begin *
 > * SUB. ITER  TRANSPORT 
