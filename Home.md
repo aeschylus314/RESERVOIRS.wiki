@@ -17,22 +17,24 @@ First you'll need to update your version of Emc3-Eirene and recompile.
 1. Add the RESERVOIRS.f90 file to /emc3/USER/
 2. Add the following lines of code to post_user.f:
    
-     `case(3142)
-         call RESERVOIRS (I2, I3)`
+>     case(3142)
+>         call RESERVOIRS (I2, I3)
 
 3. Add a reference to RESERVOIRS.f90 and RESERVOIRS.o in the emc3 make file in /emc3/COMP/ . Don't forget that you'll need 4. to add a reference to part_bal.o in "# additional elements" in "MD3 = " too.
 5. Recompile emc3.
 6. Celebrate.
 Next, you'll need to verify that you have a CONNECTION_LENGTH file in your run folder. If not, you can generate one by using the following code as your input_post.ctr:
-` * Program control                                              `
- `1    63410               ! Global iteration, RANSET`
- `* here begin *`
- `* SUB. ITER  TRANSPORT `
- `1     1                 ! interations, calculations included`
- `POST_PROCESSING`
- `20  25 0 0 !I1=20 calls connection length routine`
- `1.0e5 0 0 0 R1= 1.0e5 sets the max Lc to 1E5 cm
- `END`
- `FIN`
+
+> * Program control                                              `
+> 1    63410               ! Global iteration, RANSET
+> * here begin *
+> * SUB. ITER  TRANSPORT 
+> 1     1                 ! interations, calculations included
+> POST_PROCESSING
+> 20  25 0 0 !I1=20 calls connection length routine
+> 1.0e5 0 0 0 R1= 1.0e5 sets the max Lc to 1E5 cm
+> END
+> FIN
+
 # Remaining Work to be Done
 The Zone Type mode is currently non-functional.
